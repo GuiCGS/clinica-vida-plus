@@ -1,10 +1,30 @@
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { useState } from "react";
+import { MapPin, Phone, Mail, Clock, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 export function Contact() {
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const nome = String(data.get("nome") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    if (!nome || !email) {
+      toast.error("Preencha nome e e-mail para continuar.");
+      return;
+    }
+    toast.success(`Obrigado, ${nome.split(" ")[0]}! Recebemos seu pedido.`);
+    setSent(true);
+    form.reset();
+    setTimeout(() => setSent(false), 6000);
+  };
+
   return (
     <section id="contato" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -25,24 +45,33 @@ export function Contact() {
                 <li className="flex items-center gap-3"><Clock className="h-5 w-5" /> Seg–Sáb · 07h às 20h</li>
               </ul>
             </div>
-            <form className="space-y-5 p-8 sm:p-12" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-5 p-8 sm:p-12" onSubmit={handleSubmit} noValidate>
+              {sent && (
+                <div className="flex items-start gap-3 rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm text-foreground">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <div>
+                    <p className="font-semibold">Pedido enviado!</p>
+                    <p className="text-muted-foreground">Nossa equipe entrará em contato em até 24h.</p>
+                  </div>
+                </div>
+              )}
               <div className="grid gap-2">
                 <Label htmlFor="nome">Nome completo</Label>
-                <Input id="nome" placeholder="Seu nome" required />
+                <Input id="nome" name="nome" placeholder="Seu nome" required />
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-2">
                   <Label htmlFor="email">E-mail</Label>
-                  <Input id="email" type="email" placeholder="voce@email.com" required />
+                  <Input id="email" name="email" type="email" placeholder="voce@email.com" required />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="tel">Telefone</Label>
-                  <Input id="tel" placeholder="(11) 90000-0000" />
+                  <Input id="tel" name="tel" placeholder="(11) 90000-0000" />
                 </div>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="msg">Mensagem</Label>
-                <Textarea id="msg" rows={4} placeholder="Conte-nos como podemos ajudar" />
+                <Textarea id="msg" name="msg" rows={4} placeholder="Conte-nos como podemos ajudar" />
               </div>
               <Button type="submit" size="lg" className="w-full">Solicitar agendamento</Button>
             </form>
