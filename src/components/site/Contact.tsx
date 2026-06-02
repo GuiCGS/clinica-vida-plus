@@ -124,36 +124,109 @@ export function Contact() {
                 <li className="flex items-center gap-3"><Clock className="h-5 w-5" /> Seg–Sáb · 07h às 20h</li>
               </ul>
             </div>
-            <form className="space-y-5 p-8 sm:p-12" onSubmit={handleSubmit} noValidate>
-              {sent && (
-                <div className="flex items-start gap-3 rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm text-foreground">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                  <div>
-                    <p className="font-semibold">Pedido enviado!</p>
-                    <p className="text-muted-foreground">Nossa equipe entrará em contato em até 24h.</p>
-                  </div>
-                </div>
-              )}
-              <div className="grid gap-2">
-                <Label htmlFor="nome">Nome completo</Label>
-                <Input id="nome" name="nome" placeholder="Seu nome" required />
+            <div className="flex flex-col justify-center gap-6 p-8 sm:p-12">
+              <div>
+                <p className="text-sm font-semibold uppercase text-primary">Atendimento online</p>
+                <h3 className="mt-2 text-3xl font-bold text-foreground">Solicite seu agendamento</h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  Escolha entre exame laboratorial ou consulta médica e informe a melhor data para atendimento.
+                </p>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="grid gap-2">
-                  <Label htmlFor="email">E-mail</Label>
-                  <Input id="email" name="email" type="email" placeholder="voce@email.com" required />
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-border bg-background p-4">
+                  <ClipboardList className="h-6 w-6 text-primary" />
+                  <p className="mt-3 font-semibold text-foreground">Agendamento de exames</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Data e tipo de exame.</p>
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="tel">Telefone</Label>
-                  <Input id="tel" name="tel" placeholder="(11) 90000-0000" />
+                <div className="rounded-2xl border border-border bg-background p-4">
+                  <Stethoscope className="h-6 w-6 text-primary" />
+                  <p className="mt-3 font-semibold text-foreground">Agendamento de consulta</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Data e médico cadastrado.</p>
                 </div>
               </div>
-              <div className="grid gap-2">
-                <Label htmlFor="msg">Mensagem</Label>
-                <Textarea id="msg" name="msg" rows={4} placeholder="Conte-nos como podemos ajudar" />
-              </div>
-              <Button type="submit" size="lg" className="w-full">Solicitar agendamento</Button>
-            </form>
+
+              <Dialog open={open} onOpenChange={setOpen}>
+                <DialogTrigger asChild>
+                  <Button type="button" size="lg" className="w-full">
+                    <CalendarDays className="h-4 w-4" /> Solicitar agendamento
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle>Solicitar agendamento</DialogTitle>
+                    <DialogDescription>
+                      Separe seu pedido por exame ou consulta e acompanhe o retorno da clínica.
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  {!user ? (
+                    <div className="rounded-2xl border border-border bg-muted/40 p-5 text-center">
+                      <p className="font-semibold text-foreground">Entre na sua conta para agendar.</p>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        O agendamento precisa ficar vinculado ao seu cadastro de paciente.
+                      </p>
+                      <Button asChild className="mt-5">
+                        <Link to="/auth">Entrar ou cadastrar</Link>
+                      </Button>
+                    </div>
+                  ) : (
+                    <Tabs defaultValue="exam" className="w-full">
+                      <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="exam">Agendamento de exames</TabsTrigger>
+                        <TabsTrigger value="consultation">Agendamento de consulta</TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="exam" className="mt-5">
+                        <form className="space-y-4" onSubmit={handleExamSubmit} noValidate>
+                          <div className="grid gap-2">
+                            <Label htmlFor="examDate">Data</Label>
+                            <Input id="examDate" name="examDate" type="date" min={today} required />
+                          </div>
+                          <div className="grid gap-2">
+                            <Label htmlFor="examName">Qual foi o exame?</Label>
+                            <Input id="examName" name="examName" placeholder="Ex.: Hemograma, glicemia, raio-x" required />
+                          </div>
+                          <Button type="submit" className="w-full" disabled={scheduling}>
+                            {scheduling ? "Solicitando..." : "Solicitar exame"}
+                          </Button>
+                        </form>
+                      </TabsContent>
+
+                      <TabsContent value="consultation" className="mt-5">
+                        <form className="space-y-4" onSubmit={handleConsultationSubmit} noValidate>
+                          <div className="grid gap-2">
+                            <Label htmlFor="consultationDate">Data</Label>
+                            <Input id="consultationDate" name="consultationDate" type="date" min={today} required />
+                          </div>
+                          <div className="grid gap-2">
+                            <Label>Médico cadastrado</Label>
+                            <Select value={selectedDoctor} onValueChange={setSelectedDoctor} disabled={loadingDoctors || doctors.length === 0}>
+                              <SelectTrigger>
+                                <SelectValue placeholder={loadingDoctors ? "Carregando médicos..." : "Selecione um médico"} />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {doctors.map((doctor) => (
+                                  <SelectItem key={doctor.id} value={doctor.id}>
+                                    {doctor.full_name || "Médico"} — {doctor.specialty || "Especialidade não informada"}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            {!loadingDoctors && doctors.length === 0 && (
+                              <p className="text-sm text-muted-foreground">Nenhum médico cadastrado no momento.</p>
+                            )}
+                          </div>
+                          <Button type="submit" className="w-full" disabled={scheduling || loadingDoctors || doctors.length === 0}>
+                            {scheduling ? "Solicitando..." : "Marcar consulta"}
+                          </Button>
+                        </form>
+                      </TabsContent>
+                    </Tabs>
+                  )}
+                </DialogContent>
+              </Dialog>
+            </div>
           </div>
         </div>
       </div>
