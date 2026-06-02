@@ -50,6 +50,30 @@ export type Database = {
         }
         Relationships: []
       }
+      doctor_directory: {
+        Row: {
+          crm: string | null
+          full_name: string | null
+          id: string
+          specialty: string | null
+          updated_at: string
+        }
+        Insert: {
+          crm?: string | null
+          full_name?: string | null
+          id: string
+          specialty?: string | null
+          updated_at?: string
+        }
+        Update: {
+          crm?: string | null
+          full_name?: string | null
+          id?: string
+          specialty?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           cpf: string | null
@@ -91,15 +115,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      list_public_doctors: {
-        Args: never
-        Returns: {
-          crm: string
-          full_name: string
-          id: string
-          specialty: string
-        }[]
-      }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
