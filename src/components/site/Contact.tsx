@@ -14,9 +14,19 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAuth } from "@/hooks/use-auth";
-import { getPublicDoctors, scheduleAppointment, type PublicDoctor } from "@/lib/appointments.functions";
+import {
+  getPublicDoctors,
+  scheduleAppointment,
+  type PublicDoctor,
+} from "@/lib/appointments.functions";
 import { toast } from "sonner";
 
 export function Contact() {
@@ -92,13 +102,17 @@ export function Contact() {
 
     setScheduling(true);
     try {
-      await createAppointment({ data: { appointmentType: "consultation", appointmentDate, doctorId: selectedDoctor } });
+      await createAppointment({
+        data: { appointmentType: "consultation", appointmentDate, doctorId: selectedDoctor },
+      });
       toast.success("Consulta solicitada com sucesso!");
       form.reset();
       setSelectedDoctor("");
       setOpen(false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Não foi possível solicitar a consulta.");
+      toast.error(
+        error instanceof Error ? error.message : "Não foi possível solicitar a consulta.",
+      );
     } finally {
       setScheduling(false);
     }
@@ -109,7 +123,11 @@ export function Contact() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card)]">
           <div className="grid lg:grid-cols-2">
-            <div id="agendar" className="relative p-8 text-primary-foreground sm:p-12" style={{ background: "var(--gradient-hero)" }}>
+            <div
+              id="agendar"
+              className="relative p-8 text-primary-foreground sm:p-12"
+              style={{ background: "var(--gradient-hero)" }}
+            >
               <h2 className="text-3xl font-bold">Agende sua consulta</h2>
               <p className="mt-2 text-primary-foreground/80">
                 Entre em contato e cuide da sua saúde hoje mesmo.
@@ -117,19 +135,32 @@ export function Contact() {
               <ul className="mt-10 space-y-5 text-sm">
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5" />
-                  <span>Av. da Saúde, 1000 — Centro<br />São Paulo, SP</span>
+                  <span>
+                    Av. da Saúde, 1000 — Centro
+                    <br />
+                    São Paulo, SP
+                  </span>
                 </li>
-                <li className="flex items-center gap-3"><Phone className="h-5 w-5" /> (11) 4000-1234</li>
-                <li className="flex items-center gap-3"><Mail className="h-5 w-5" /> contato@clinicavidamais.com.br</li>
-                <li className="flex items-center gap-3"><Clock className="h-5 w-5" /> Seg–Sáb · 07h às 20h</li>
+                <li className="flex items-center gap-3">
+                  <Phone className="h-5 w-5" /> (11) 4000-1234
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail className="h-5 w-5" /> contato@clinicavidamais.com.br
+                </li>
+                <li className="flex items-center gap-3">
+                  <Clock className="h-5 w-5" /> Seg–Sáb · 07h às 20h
+                </li>
               </ul>
             </div>
             <div className="flex flex-col justify-center gap-6 p-8 sm:p-12">
               <div>
                 <p className="text-sm font-semibold uppercase text-primary">Atendimento online</p>
-                <h3 className="mt-2 text-3xl font-bold text-foreground">Solicite seu agendamento</h3>
+                <h3 className="mt-2 text-3xl font-bold text-foreground">
+                  Solicite seu agendamento
+                </h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  Escolha entre exame laboratorial ou consulta médica e informe a melhor data para atendimento.
+                  Escolha entre exame laboratorial ou consulta médica e informe a melhor data para
+                  atendimento.
                 </p>
               </div>
 
@@ -162,7 +193,9 @@ export function Contact() {
 
                   {!user ? (
                     <div className="rounded-2xl border border-border bg-muted/40 p-5 text-center">
-                      <p className="font-semibold text-foreground">Entre na sua conta para agendar.</p>
+                      <p className="font-semibold text-foreground">
+                        Entre na sua conta para agendar.
+                      </p>
                       <p className="mt-2 text-sm text-muted-foreground">
                         O agendamento precisa ficar vinculado ao seu cadastro de paciente.
                       </p>
@@ -185,7 +218,12 @@ export function Contact() {
                           </div>
                           <div className="grid gap-2">
                             <Label htmlFor="examName">Qual foi o exame?</Label>
-                            <Input id="examName" name="examName" placeholder="Ex.: Hemograma, glicemia, raio-x" required />
+                            <Input
+                              id="examName"
+                              name="examName"
+                              placeholder="Ex.: Hemograma, glicemia, raio-x"
+                              required
+                            />
                           </div>
                           <Button type="submit" className="w-full" disabled={scheduling}>
                             {scheduling ? "Solicitando..." : "Solicitar exame"}
@@ -197,27 +235,48 @@ export function Contact() {
                         <form className="space-y-4" onSubmit={handleConsultationSubmit} noValidate>
                           <div className="grid gap-2">
                             <Label htmlFor="consultationDate">Data</Label>
-                            <Input id="consultationDate" name="consultationDate" type="date" min={today} required />
+                            <Input
+                              id="consultationDate"
+                              name="consultationDate"
+                              type="date"
+                              min={today}
+                              required
+                            />
                           </div>
                           <div className="grid gap-2">
                             <Label>Médico cadastrado</Label>
-                            <Select value={selectedDoctor} onValueChange={setSelectedDoctor} disabled={loadingDoctors || doctors.length === 0}>
+                            <Select
+                              value={selectedDoctor}
+                              onValueChange={setSelectedDoctor}
+                              disabled={loadingDoctors || doctors.length === 0}
+                            >
                               <SelectTrigger>
-                                <SelectValue placeholder={loadingDoctors ? "Carregando médicos..." : "Selecione um médico"} />
+                                <SelectValue
+                                  placeholder={
+                                    loadingDoctors ? "Carregando médicos..." : "Selecione um médico"
+                                  }
+                                />
                               </SelectTrigger>
                               <SelectContent>
                                 {doctors.map((doctor) => (
                                   <SelectItem key={doctor.id} value={doctor.id}>
-                                    {doctor.full_name || "Médico"} — {doctor.specialty || "Especialidade não informada"}
+                                    {doctor.full_name || "Médico"} —{" "}
+                                    {doctor.specialty || "Especialidade não informada"}
                                   </SelectItem>
                                 ))}
                               </SelectContent>
                             </Select>
                             {!loadingDoctors && doctors.length === 0 && (
-                              <p className="text-sm text-muted-foreground">Nenhum médico cadastrado no momento.</p>
+                              <p className="text-sm text-muted-foreground">
+                                Nenhum médico cadastrado no momento.
+                              </p>
                             )}
                           </div>
-                          <Button type="submit" className="w-full" disabled={scheduling || loadingDoctors || doctors.length === 0}>
+                          <Button
+                            type="submit"
+                            className="w-full"
+                            disabled={scheduling || loadingDoctors || doctors.length === 0}
+                          >
                             {scheduling ? "Solicitando..." : "Marcar consulta"}
                           </Button>
                         </form>
