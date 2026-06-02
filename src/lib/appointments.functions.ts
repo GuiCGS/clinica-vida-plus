@@ -23,6 +23,28 @@ export type PublicDoctor = {
   crm: string | null;
 };
 
+type AppointmentInsert = {
+  patient_id: string;
+  appointment_type: "exam" | "consultation";
+  appointment_date: string;
+  exam_name: string | null;
+  doctor_id: string | null;
+};
+
+interface AppointmentDatabaseClient {
+  from(table: "doctor_directory"): {
+    select(columns: string): {
+      order(
+        column: string,
+        options: { ascending: boolean },
+      ): Promise<{ data: PublicDoctor[] | null; error: { message: string } | null }>;
+    };
+  };
+  from(table: "appointments"): {
+    insert(values: AppointmentInsert): Promise<{ error: { message: string } | null }>;
+  };
+}
+
 function ensureFutureOrToday(date: string) {
   const selected = new Date(`${date}T00:00:00`);
   const today = new Date();
@@ -36,8 +58,8 @@ function ensureFutureOrToday(date: string) {
 export const getPublicDoctors = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { supabase } = context;
-    const { data, error } = await (supabase as any)
+    const db = context.supabase as unknown as AppointmentDatabaseClient;
+    const { data, error } = await db
       .from("doctor_directory")
       .select("id, full_name, specialty, crm")
       .order("full_name", { ascending: true });
@@ -53,10 +75,11 @@ export const scheduleAppointment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => scheduleAppointmentSchema.parse(input))
   .handler(async ({ data, context }) => {
-    const { supabase, userId } = context;
+    const { userId } = context;
+    const db = context.supabase as unknown as AppointmentDatabaseClient;
     ensureFutureOrToday(data.appointmentDate);
 
-    const appointment =
+    const appointment: AppointmentInsert =
       data.appointmentType === "exam"
         ? {
             patient_id: userId,
@@ -73,7 +96,7 @@ export const scheduleAppointment = createServerFn({ method: "POST" })
             doctor_id: data.doctorId,
           };
 
-    const { error } = await (supabase as any).from("appointments").insert(appointment);
+    const { error } = await db.from("appointments").insert(appointment);
 
     if (error) {
       throw new Error("Não foi possível solicitar o agendamento.");
