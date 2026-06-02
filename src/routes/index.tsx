@@ -6,7 +6,7 @@ import { About } from "@/components/site/About";
 import { Team } from "@/components/site/Team";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { Toaster } from "@/components/ui/sonner";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,7 +32,6 @@ function Index() {
         <Contact />
       </main>
       <Footer />
-      <Toaster richColors position="top-center" />
     </div>
   );
 }
