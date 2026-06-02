@@ -32,7 +32,6 @@ function Index() {
         <Contact />
       </main>
       <Footer />
-      <Toaster richColors position="top-center" />
     </div>
   );
 }
