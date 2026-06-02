@@ -20,22 +20,88 @@ import { getPublicDoctors, scheduleAppointment, type PublicDoctor } from "@/lib/
 import { toast } from "sonner";
 
 export function Contact() {
-  const [sent, setSent] = useState(false);
+  const { user } = useAuth();
+  const fetchDoctors = useServerFn(getPublicDoctors);
+  const createAppointment = useServerFn(scheduleAppointment);
+  const [open, setOpen] = useState(false);
+  const [doctors, setDoctors] = useState<PublicDoctor[]>([]);
+  const [selectedDoctor, setSelectedDoctor] = useState("");
+  const [loadingDoctors, setLoadingDoctors] = useState(false);
+  const [scheduling, setScheduling] = useState(false);
+  const today = new Date().toISOString().split("T")[0];
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const nome = String(data.get("nome") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    if (!nome || !email) {
-      toast.error("Preencha nome e e-mail para continuar.");
+  useEffect(() => {
+    if (!open || !user) return;
+
+    let active = true;
+    setLoadingDoctors(true);
+    fetchDoctors()
+      .then((result) => {
+        if (active) setDoctors(result.doctors);
+      })
+      .catch(() => toast.error("Não foi possível carregar os médicos cadastrados."))
+      .finally(() => {
+        if (active) setLoadingDoctors(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [fetchDoctors, open, user]);
+
+  const handleExamSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!user) {
+      toast.error("Faça login para solicitar um agendamento.");
       return;
     }
-    toast.success(`Obrigado, ${nome.split(" ")[0]}! Recebemos seu pedido.`);
-    setSent(true);
-    form.reset();
-    setTimeout(() => setSent(false), 6000);
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const appointmentDate = String(data.get("examDate") || "");
+    const examName = String(data.get("examName") || "").trim();
+
+    setScheduling(true);
+    try {
+      await createAppointment({ data: { appointmentType: "exam", appointmentDate, examName } });
+      toast.success("Agendamento de exame solicitado com sucesso!");
+      form.reset();
+      setOpen(false);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível solicitar o exame.");
+    } finally {
+      setScheduling(false);
+    }
+  };
+
+  const handleConsultationSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!user) {
+      toast.error("Faça login para solicitar um agendamento.");
+      return;
+    }
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const appointmentDate = String(data.get("consultationDate") || "");
+
+    if (!selectedDoctor) {
+      toast.error("Selecione um médico para continuar.");
+      return;
+    }
+
+    setScheduling(true);
+    try {
+      await createAppointment({ data: { appointmentType: "consultation", appointmentDate, doctorId: selectedDoctor } });
+      toast.success("Consulta solicitada com sucesso!");
+      form.reset();
+      setSelectedDoctor("");
+      setOpen(false);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível solicitar a consulta.");
+    } finally {
+      setScheduling(false);
+    }
   };
 
   return (
