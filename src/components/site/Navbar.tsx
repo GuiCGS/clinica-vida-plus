@@ -40,9 +40,14 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           {user ? (
             <>
-              <span className="hidden items-center gap-2 text-sm text-muted-foreground sm:flex">
-                <UserIcon className="h-4 w-4" />
-                {user.email}
+              <span className="hidden items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-medium text-foreground sm:flex">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                </span>
+                <UserIcon className="h-3.5 w-3.5 text-muted-foreground" />
+                <span className="max-w-[160px] truncate">{user.email}</span>
+                <span className="text-emerald-600">Online</span>
               </span>
               <Button variant="outline" size="sm" onClick={handleSignOut}>
                 <LogOut className="mr-1 h-4 w-4" /> Sair
