@@ -171,3 +171,61 @@ export const listAppointments = createServerFn({ method: "GET" })
 
     return { exams, consultations };
   });
+
+const updateExamSchema = z.object({
+  id: z.string().uuid(),
+  appointmentDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Informe uma data válida"),
+  examName: z.string().trim().min(2, "Informe o exame").max(120),
+});
+
+const updateConsultationSchema = z.object({
+  id: z.string().uuid(),
+  appointmentDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Informe uma data válida"),
+  doctorId: z.string().uuid("Selecione um médico"),
+});
+
+export const updateExamAppointment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) => updateExamSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    ensureFutureOrToday(data.appointmentDate);
+    const { supabase, userId } = context;
+    const { error } = await (supabase as any)
+      .from("appointments")
+      .update({ appointment_date: data.appointmentDate, exam_name: data.examName })
+      .eq("id", data.id)
+      .eq("patient_id", userId)
+      .eq("appointment_type", "exam");
+    if (error) throw new Error("Não foi possível atualizar o exame.");
+    return { success: true };
+  });
+
+export const updateConsultationAppointment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) => updateConsultationSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    ensureFutureOrToday(data.appointmentDate);
+    const { supabase, userId } = context;
+    const { error } = await (supabase as any)
+      .from("appointments")
+      .update({ appointment_date: data.appointmentDate, doctor_id: data.doctorId })
+      .eq("id", data.id)
+      .eq("patient_id", userId)
+      .eq("appointment_type", "consultation");
+    if (error) throw new Error("Não foi possível atualizar a consulta.");
+    return { success: true };
+  });
+
+export const deleteAppointment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase, userId } = context;
+    const { error } = await (supabase as any)
+      .from("appointments")
+      .delete()
+      .eq("id", data.id)
+      .eq("patient_id", userId);
+    if (error) throw new Error("Não foi possível excluir o agendamento.");
+    return { success: true };
+  });
