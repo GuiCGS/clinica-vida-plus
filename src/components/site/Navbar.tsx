@@ -40,6 +40,9 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           {user ? (
             <>
+              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                <Link to="/agendamentos">Agendamentos</Link>
+              </Button>
               <span className="hidden items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-medium text-foreground sm:flex">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />

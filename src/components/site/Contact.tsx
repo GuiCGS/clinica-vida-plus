@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { CalendarDays, ClipboardList, MapPin, Phone, Mail, Clock, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,7 @@ import { toast } from "sonner";
 
 export function Contact() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const fetchDoctors = useServerFn(getPublicDoctors);
   const createAppointment = useServerFn(scheduleAppointment);
   const [open, setOpen] = useState(false);
@@ -77,6 +78,7 @@ export function Contact() {
       toast.success("Agendamento de exame solicitado com sucesso!");
       form.reset();
       setOpen(false);
+      navigate({ to: "/agendamentos" });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Não foi possível solicitar o exame.");
     } finally {
@@ -109,6 +111,7 @@ export function Contact() {
       form.reset();
       setSelectedDoctor("");
       setOpen(false);
+      navigate({ to: "/agendamentos" });
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Não foi possível solicitar a consulta.",

@@ -23,6 +23,14 @@ export type PublicDoctor = {
   crm: string | null;
 };
 
+export type AppointmentItem = {
+  id: string;
+  patient_name: string;
+  appointment_date: string;
+  exam_name: string | null;
+  doctor_name: string | null;
+};
+
 type AppointmentInsert = {
   patient_id: string;
   appointment_type: "exam" | "consultation";
@@ -103,4 +111,57 @@ export const scheduleAppointment = createServerFn({ method: "POST" })
     }
 
     return { success: true };
+  });
+
+export const listAppointments = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async () => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: appts, error } = await supabaseAdmin
+      .from("appointments")
+      .select("id, appointment_type, appointment_date, exam_name, patient_id, doctor_id")
+      .order("appointment_date", { ascending: true });
+
+    if (error) {
+      throw new Error("Não foi possível carregar os agendamentos.");
+    }
+
+    const rows = appts ?? [];
+    const patientIds = Array.from(new Set(rows.map((r) => r.patient_id)));
+    const doctorIds = Array.from(
+      new Set(rows.map((r) => r.doctor_id).filter((v): v is string => Boolean(v))),
+    );
+
+    const [{ data: patients }, { data: doctors }] = await Promise.all([
+      patientIds.length
+        ? supabaseAdmin.from("profiles").select("id, full_name").in("id", patientIds)
+        : Promise.resolve({ data: [] as { id: string; full_name: string | null }[] }),
+      doctorIds.length
+        ? supabaseAdmin
+            .from("doctor_directory")
+            .select("id, full_name")
+            .in("id", doctorIds)
+        : Promise.resolve({ data: [] as { id: string; full_name: string | null }[] }),
+    ]);
+
+    const patientMap = new Map((patients ?? []).map((p) => [p.id, p.full_name]));
+    const doctorMap = new Map((doctors ?? []).map((d) => [d.id, d.full_name]));
+
+    const exams: AppointmentItem[] = [];
+    const consultations: AppointmentItem[] = [];
+
+    for (const r of rows) {
+      const item: AppointmentItem = {
+        id: r.id,
+        patient_name: patientMap.get(r.patient_id) || "Paciente",
+        appointment_date: r.appointment_date,
+        exam_name: r.exam_name,
+        doctor_name: r.doctor_id ? doctorMap.get(r.doctor_id) || "Médico" : null,
+      };
+      if (r.appointment_type === "exam") exams.push(item);
+      else consultations.push(item);
+    }
+
+    return { exams, consultations };
   });
