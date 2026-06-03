@@ -31,6 +31,7 @@ import { toast } from "sonner";
 
 export function Contact() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const fetchDoctors = useServerFn(getPublicDoctors);
   const createAppointment = useServerFn(scheduleAppointment);
   const [open, setOpen] = useState(false);
