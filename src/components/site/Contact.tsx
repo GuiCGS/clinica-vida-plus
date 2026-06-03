@@ -78,6 +78,7 @@ export function Contact() {
       toast.success("Agendamento de exame solicitado com sucesso!");
       form.reset();
       setOpen(false);
+      navigate({ to: "/agendamentos" });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Não foi possível solicitar o exame.");
     } finally {
