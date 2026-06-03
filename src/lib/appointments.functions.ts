@@ -25,11 +25,14 @@ export type PublicDoctor = {
 
 export type AppointmentItem = {
   id: string;
+  patient_id: string;
   patient_name: string;
   appointment_date: string;
   exam_name: string | null;
+  doctor_id: string | null;
   doctor_name: string | null;
 };
+
 
 type AppointmentInsert = {
   patient_id: string;
