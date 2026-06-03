@@ -157,13 +157,16 @@ export const listAppointments = createServerFn({ method: "GET" })
     for (const r of rows) {
       const item: AppointmentItem = {
         id: r.id,
+        patient_id: r.patient_id,
         patient_name: patientMap.get(r.patient_id) || "Paciente",
         appointment_date: r.appointment_date,
         exam_name: r.exam_name,
+        doctor_id: r.doctor_id,
         doctor_name: r.doctor_id ? doctorMap.get(r.doctor_id) || "Médico" : null,
       };
       if (r.appointment_type === "exam") exams.push(item);
       else consultations.push(item);
+
     }
 
     return { exams, consultations };
