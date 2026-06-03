@@ -111,6 +111,7 @@ export function Contact() {
       form.reset();
       setSelectedDoctor("");
       setOpen(false);
+      navigate({ to: "/agendamentos" });
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Não foi possível solicitar a consulta.",
