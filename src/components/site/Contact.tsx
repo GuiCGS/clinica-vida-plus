@@ -295,6 +295,7 @@ export function Contact() {
                   </Link>
                 </Button>
               </div>
+            </div>
           </div>
         </div>
       </div>
