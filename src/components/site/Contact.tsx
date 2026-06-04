@@ -180,13 +180,14 @@ export function Contact() {
                 </div>
               </div>
 
-              <Dialog open={open} onOpenChange={setOpen}>
-                <DialogTrigger asChild>
-                  <Button type="button" size="lg" className="w-full">
-                    <CalendarDays className="h-4 w-4" /> Solicitar agendamento
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Dialog open={open} onOpenChange={setOpen}>
+                  <DialogTrigger asChild>
+                    <Button type="button" size="lg" className="w-full">
+                      <CalendarDays className="h-4 w-4" /> Solicitar agendamento
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle>Solicitar agendamento</DialogTitle>
                     <DialogDescription>
