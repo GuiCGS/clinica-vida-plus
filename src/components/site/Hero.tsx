@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Clock, Award } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ShieldCheck, Clock, Award, CalendarCheck } from "lucide-react";
 import hero from "@/assets/hero-clinic.jpg";
 
 export function Hero() {
