@@ -87,6 +87,7 @@ function AuthPage() {
       const parsed = patientSchema.safeParse({
         ...base,
         phone: data.get("phone") || "",
+        birthDate: data.get("birthDate"),
       });
       if (!parsed.success) {
         toast.error(parsed.error.issues[0].message);
@@ -97,6 +98,7 @@ function AuthPage() {
       metadata = {
         full_name: parsed.data.fullName,
         phone: parsed.data.phone ?? "",
+        birth_date: parsed.data.birthDate,
         role: "patient",
       };
     } else {
@@ -106,6 +108,7 @@ function AuthPage() {
         phone: data.get("phone"),
         crm: data.get("crm"),
         specialty: data.get("specialty"),
+        birthDate: data.get("birthDate"),
       });
       if (!parsed.success) {
         toast.error(parsed.error.issues[0].message);
@@ -119,6 +122,7 @@ function AuthPage() {
         cpf: parsed.data.cpf,
         crm: parsed.data.crm,
         specialty: parsed.data.specialty,
+        birth_date: parsed.data.birthDate,
         role: "doctor",
       };
     }
