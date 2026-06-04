@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarDays, ClipboardList, MapPin, Phone, Mail, Clock, Stethoscope } from "lucide-react";
+import { CalendarDays, CalendarCheck, ClipboardList, MapPin, Phone, Mail, Clock, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -180,13 +180,14 @@ export function Contact() {
                 </div>
               </div>
 
-              <Dialog open={open} onOpenChange={setOpen}>
-                <DialogTrigger asChild>
-                  <Button type="button" size="lg" className="w-full">
-                    <CalendarDays className="h-4 w-4" /> Solicitar agendamento
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Dialog open={open} onOpenChange={setOpen}>
+                  <DialogTrigger asChild>
+                    <Button type="button" size="lg" className="w-full">
+                      <CalendarDays className="h-4 w-4" /> Solicitar agendamento
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle>Solicitar agendamento</DialogTitle>
                     <DialogDescription>
@@ -288,6 +289,12 @@ export function Contact() {
                   )}
                 </DialogContent>
               </Dialog>
+                <Button size="lg" variant="secondary" asChild className="w-full">
+                  <Link to="/agendamentos">
+                    <CalendarCheck className="h-4 w-4" /> Meus agendamentos
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

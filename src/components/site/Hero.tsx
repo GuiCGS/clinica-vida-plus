@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Clock, Award } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ShieldCheck, Clock, Award, CalendarCheck } from "lucide-react";
 import hero from "@/assets/hero-clinic.jpg";
 
 export function Hero() {
@@ -28,6 +29,11 @@ export function Hero() {
             </Button>
             <Button size="lg" variant="outline" asChild>
               <a href="#servicos">Nossos serviços</a>
+            </Button>
+            <Button size="lg" variant="secondary" asChild>
+              <Link to="/agendamentos">
+                <CalendarCheck className="h-4 w-4" /> Meus agendamentos
+              </Link>
             </Button>
           </div>
           <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-border pt-8">
