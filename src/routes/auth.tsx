@@ -17,6 +17,7 @@ const signInSchema = z.object({
 const patientSchema = signInSchema.extend({
   fullName: z.string().trim().min(2, "Informe seu nome").max(100),
   phone: z.string().trim().max(20).optional().or(z.literal("")),
+  birthDate: z.string().min(1, "Informe a data de nascimento"),
 });
 
 const doctorSchema = signInSchema.extend({
@@ -25,6 +26,7 @@ const doctorSchema = signInSchema.extend({
   phone: z.string().trim().min(8, "Telefone inválido").max(20),
   crm: z.string().trim().min(3, "Informe o CRM").max(20),
   specialty: z.string().trim().min(2, "Informe a especialidade").max(100),
+  birthDate: z.string().min(1, "Informe a data de nascimento"),
 });
 
 export const Route = createFileRoute("/auth")({
