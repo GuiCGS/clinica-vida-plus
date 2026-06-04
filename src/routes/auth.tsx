@@ -17,6 +17,7 @@ const signInSchema = z.object({
 const patientSchema = signInSchema.extend({
   fullName: z.string().trim().min(2, "Informe seu nome").max(100),
   phone: z.string().trim().max(20).optional().or(z.literal("")),
+  birthDate: z.string().min(1, "Informe a data de nascimento"),
 });
 
 const doctorSchema = signInSchema.extend({
@@ -25,6 +26,7 @@ const doctorSchema = signInSchema.extend({
   phone: z.string().trim().min(8, "Telefone inválido").max(20),
   crm: z.string().trim().min(3, "Informe o CRM").max(20),
   specialty: z.string().trim().min(2, "Informe a especialidade").max(100),
+  birthDate: z.string().min(1, "Informe a data de nascimento"),
 });
 
 export const Route = createFileRoute("/auth")({
@@ -85,6 +87,7 @@ function AuthPage() {
       const parsed = patientSchema.safeParse({
         ...base,
         phone: data.get("phone") || "",
+        birthDate: data.get("birthDate"),
       });
       if (!parsed.success) {
         toast.error(parsed.error.issues[0].message);
@@ -95,6 +98,7 @@ function AuthPage() {
       metadata = {
         full_name: parsed.data.fullName,
         phone: parsed.data.phone ?? "",
+        birth_date: parsed.data.birthDate,
         role: "patient",
       };
     } else {
@@ -104,6 +108,7 @@ function AuthPage() {
         phone: data.get("phone"),
         crm: data.get("crm"),
         specialty: data.get("specialty"),
+        birthDate: data.get("birthDate"),
       });
       if (!parsed.success) {
         toast.error(parsed.error.issues[0].message);
@@ -117,6 +122,7 @@ function AuthPage() {
         cpf: parsed.data.cpf,
         crm: parsed.data.crm,
         specialty: parsed.data.specialty,
+        birth_date: parsed.data.birthDate,
         role: "doctor",
       };
     }
@@ -212,9 +218,15 @@ function AuthPage() {
                     <Label htmlFor="p-name">Nome completo</Label>
                     <Input id="p-name" name="fullName" placeholder="Seu nome" required />
                   </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="p-phone">Telefone (opcional)</Label>
-                    <Input id="p-phone" name="phone" placeholder="(11) 90000-0000" />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="grid gap-2">
+                      <Label htmlFor="p-phone">Telefone (opcional)</Label>
+                      <Input id="p-phone" name="phone" placeholder="(11) 90000-0000" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="p-birth">Data de nascimento</Label>
+                      <Input id="p-birth" name="birthDate" type="date" required />
+                    </div>
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="p-email">E-mail</Label>
@@ -244,9 +256,15 @@ function AuthPage() {
                       <Input id="d-phone" name="phone" placeholder="(11) 90000-0000" required />
                     </div>
                   </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="d-email">Gmail</Label>
-                    <Input id="d-email" name="email" type="email" autoComplete="email" placeholder="voce@gmail.com" required />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="grid gap-2">
+                      <Label htmlFor="d-email">Gmail</Label>
+                      <Input id="d-email" name="email" type="email" autoComplete="email" placeholder="voce@gmail.com" required />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="d-birth">Data de nascimento</Label>
+                      <Input id="d-birth" name="birthDate" type="date" required />
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="grid gap-2">

@@ -76,6 +76,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          birth_date: string | null
           cpf: string | null
           created_at: string
           crm: string | null
@@ -87,6 +88,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          birth_date?: string | null
           cpf?: string | null
           created_at?: string
           crm?: string | null
@@ -98,6 +100,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          birth_date?: string | null
           cpf?: string | null
           created_at?: string
           crm?: string | null
