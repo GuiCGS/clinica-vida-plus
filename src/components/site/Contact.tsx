@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarDays, ClipboardList, MapPin, Phone, Mail, Clock, Stethoscope } from "lucide-react";
+import { CalendarDays, CalendarCheck, ClipboardList, MapPin, Phone, Mail, Clock, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
