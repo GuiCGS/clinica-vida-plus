@@ -289,7 +289,12 @@ export function Contact() {
                   )}
                 </DialogContent>
               </Dialog>
-            </div>
+                <Button size="lg" variant="secondary" asChild className="w-full">
+                  <Link to="/agendamentos">
+                    <CalendarCheck className="h-4 w-4" /> Meus agendamentos
+                  </Link>
+                </Button>
+              </div>
           </div>
         </div>
       </div>
