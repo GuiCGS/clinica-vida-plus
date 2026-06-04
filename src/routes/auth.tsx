@@ -256,9 +256,15 @@ function AuthPage() {
                       <Input id="d-phone" name="phone" placeholder="(11) 90000-0000" required />
                     </div>
                   </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="d-email">Gmail</Label>
-                    <Input id="d-email" name="email" type="email" autoComplete="email" placeholder="voce@gmail.com" required />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="grid gap-2">
+                      <Label htmlFor="d-email">Gmail</Label>
+                      <Input id="d-email" name="email" type="email" autoComplete="email" placeholder="voce@gmail.com" required />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="d-birth">Data de nascimento</Label>
+                      <Input id="d-birth" name="birthDate" type="date" required />
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="grid gap-2">
