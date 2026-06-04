@@ -218,9 +218,15 @@ function AuthPage() {
                     <Label htmlFor="p-name">Nome completo</Label>
                     <Input id="p-name" name="fullName" placeholder="Seu nome" required />
                   </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="p-phone">Telefone (opcional)</Label>
-                    <Input id="p-phone" name="phone" placeholder="(11) 90000-0000" />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="grid gap-2">
+                      <Label htmlFor="p-phone">Telefone (opcional)</Label>
+                      <Input id="p-phone" name="phone" placeholder="(11) 90000-0000" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="p-birth">Data de nascimento</Label>
+                      <Input id="p-birth" name="birthDate" type="date" required />
+                    </div>
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="p-email">E-mail</Label>
