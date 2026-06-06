@@ -52,7 +52,7 @@ export const updateUser = createServerFn({ method: "POST" })
   .inputValidator((input) => updateUserSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const payload: Record<string, unknown> = {
+    const payload = {
       full_name: data.full_name,
       phone: data.phone || null,
       cpf: data.cpf || null,
@@ -60,8 +60,7 @@ export const updateUser = createServerFn({ method: "POST" })
       specialty: data.specialty || null,
       crm: data.crm || null,
     };
-    const { error } = await supabaseAdmin
-      .from("profiles")
+    const { error } = await (supabaseAdmin.from("profiles") as any)
       .update(payload)
       .eq("id", data.id);
     if (error) throw new Error("Não foi possível atualizar o usuário.");
