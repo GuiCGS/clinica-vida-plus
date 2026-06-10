@@ -6,10 +6,17 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// When deploying to Vercel (NITRO_PRESET=vercel), use the default TanStack Start
+// server entry so Nitro's Vercel preset can wrap it correctly. The custom
+// src/server.ts wrapper is Cloudflare Workers-specific.
+const isVercel = process.env.NITRO_PRESET === "vercel" || !!process.env.VERCEL;
+
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+  tanstackStart: isVercel
+    ? {}
+    : {
+        // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+        // nitro/vite builds from this
+        server: { entry: "server" },
+      },
 });
